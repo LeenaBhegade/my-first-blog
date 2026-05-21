@@ -1,11 +1,54 @@
-<div>
-    <h1><a href="/">Django Girls Blog</a></h1>
-</div>
-
-{% for post in posts %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Django Girls Blog</title>
+    <script>
+    (function(apiKey){
+        (function(p,e,n,d,o){var v,w,x,y,z;o=p[d]=p[d]||{};o._q=o._q||[];
+        v=['initialize','identify','updateOptions','pageLoad','track', 'trackAgent'];for(w=0,x=v.length;w<x;++w)(function(m){
+        o[m]=o[m]||function(){o._q[m===v[0]?'unshift':'push']([m].concat([].slice.call(arguments,0)));};})(v[w]);
+        y=e.createElement(n);y.async=!0;y.src='https://cdn.pendo-dev.pendo-dev.com/agent/static/'+apiKey+'/pendo.js';
+        z=e.getElementsByTagName(n)[0];z.parentNode.insertBefore(y,z);})(window,document,'script','pendo');
+    })('8c909750-f35f-49c2-90b5-e4d37863012d');
+    </script>
+</head>
+<body>
     <div>
-        <p>published: {{ post.published_date }}</p>
-        <h1><a href="">{{ post.title }}</a></h1>
-        <p>{{ post.text|linebreaksbr }}</p>
+        <h1><a href="/">Django Girls Blog</a></h1>
     </div>
-{% endfor %}
+
+    {% for post in posts %}
+        <div>
+            <p>published: {{ post.published_date }}</p>
+            <h1><a href="">{{ post.title }}</a></h1>
+            <p>{{ post.text|linebreaksbr }}</p>
+        </div>
+    {% endfor %}
+
+    <script>
+    {% if user.is_authenticated %}
+    pendo.initialize({
+        visitor: {
+            id: '{{ user.id }}',
+            email: '{{ user.email }}',
+            full_name: '{{ user.first_name }} {{ user.last_name }}',
+            username: '{{ user.username }}',
+            firstName: '{{ user.first_name }}',
+            lastName: '{{ user.last_name }}',
+            isStaff: {{ user.is_staff|yesno:"true,false" }},
+            isActive: {{ user.is_active|yesno:"true,false" }},
+            isSuperuser: {{ user.is_superuser|yesno:"true,false" }},
+            dateJoined: '{{ user.date_joined|date:"c" }}',
+            lastLogin: '{{ user.last_login|date:"c" }}'
+        }
+    });
+    {% else %}
+    pendo.initialize({
+        visitor: {
+            id: ''
+        }
+    });
+    {% endif %}
+    </script>
+</body>
+</html>
